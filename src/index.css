@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(5, 150, 105, 0.16);
+  box-shadow: 0 20px 40px -15px rgba(6, 95, 70, 0.08);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(5, 150, 105, 0.18);
+  box-shadow: 0 8px 20px -8px rgba(6, 95, 70, 0.1);
+}
+
+.hero-studio-bg {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.72) 28%,
+    rgba(220, 252, 231, 0.62) 72%,
+    rgba(187, 247, 208, 0.52) 100%
+  );
+}
+
+.avatar-feather-mask {
+  mask-image: radial-gradient(ellipse 46% 60% at 50% 42%, #000000 38%, rgba(0, 0, 0, 0.7) 54%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 46% 60% at 50% 42%, #000000 38%, rgba(0, 0, 0, 0.7) 54%, transparent 76%);
+}
+
+.avatar-card-mask {
+  mask-image: radial-gradient(ellipse 68% 82% at 50% 45%, #000000 52%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 45%, #000000 52%, transparent 94%);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Spine crease shadow for open flipbook */
+.book-spine-shadow-left {
+  background: linear-gradient(to left, rgba(6, 78, 59, 0.14) 0%, rgba(15, 23, 42, 0.04) 6%, transparent 18%);
+}
+
+.book-spine-shadow-right {
+  background: linear-gradient(to right, rgba(6, 78, 59, 0.14) 0%, rgba(15, 23, 42, 0.04) 6%, transparent 18%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Clean Print / Save PDF Resume Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+  }
+}
