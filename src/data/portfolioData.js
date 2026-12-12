@@ -110,7 +110,7 @@ export const PROJECTS = [
     description:
       "Full-stack AI-powered real-time chat platform integrated with Google's Gemini API, featuring user authentication, persistent chat history, and optimized backend routing.",
     stack: ['React.js', 'Python Flask', 'PostgreSQL', 'Gemini API', 'REST APIs'],
-    github: 'https://github.com/Thirumala-Srinivas',
+    github: 'https://github.com/Srinivas-king/chat-genius',
     highlights: [
       'Integrated Google Gemini API for context-aware conversational streaming',
       'Designed PostgreSQL persistence layer for multi-session chat histories',
@@ -126,7 +126,7 @@ export const PROJECTS = [
     description:
       'Hospital appointment booking and doctor scheduling platform featuring patient vitals overview, role-based access control, and layered backend architecture.',
     stack: ['TypeScript', 'Node.js', 'Express.js', 'MySQL', 'HTML5', 'CSS3'],
-    github: 'https://github.com/Thirumala-Srinivas',
+    github: 'https://github.com/Srinivas-king/Online-hospital-appointment-management-system',
     highlights: [
       'Built role-based access workflows for patients, doctors, and admins',
       'Structured TypeScript & Express.js layered services backed by MySQL',
@@ -142,7 +142,7 @@ export const PROJECTS = [
     description:
       'Full-stack donor registration and blood availability tracking system with blood-group/branch search filters, input validation, and structured MVC architecture.',
     stack: ['HTML5', 'Tailwind CSS', 'Node.js', 'Express.js', 'MySQL'],
-    github: 'https://github.com/Thirumala-Srinivas',
+    github: 'https://github.com/Srinivas-king/blood-donation-project',
     highlights: [
       'Implemented blood-group & branch search filters for real-time lookup',
       'Applied strict server/client input validation and structured MVC routes',
