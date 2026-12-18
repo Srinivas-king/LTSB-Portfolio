@@ -190,7 +190,7 @@ export default function TechStack() {
   return (
     <section
       id="stack"
-      className="scroll-mt-24 relative overflow-hidden bg-gradient-to-b from-transparent via-[#F0FDF4]/55 to-transparent py-16 sm:py-22"
+      className="scroll-mt-24 relative overflow-hidden bg-linear-to-b from-transparent via-[#F0FDF4]/55 to-transparent py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
