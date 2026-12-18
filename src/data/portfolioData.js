@@ -10,7 +10,7 @@ export const PROFILE = {
   linkedinDisplay: 'Thirumala Srinivas Babu Likki',
   maskedEmailLabel: 'srinivas••••@gmail.com',
   summary:
-    'B.Tech Information Technology graduate (with a Diploma in Mechanical Engineering) and 6 months of hands-on full-stack internship experience at Edubot Station Pvt. Ltd. Focused on building scalable web applications using React.js, Node.js, Express.js, Python Flask, MySQL, and PostgreSQL.',
+    'B.Tech Information Technology graduate (with a Diploma in Mechanical Engineering) and 8 months of hands-on full-stack internship experience at Edubot Station Pvt. Ltd. Focused on building scalable web applications using React.js, Node.js, Express.js, Python Flask, MySQL, and PostgreSQL.',
   heroPitch:
     'React.js • Node.js • Python Flask • SQL — Building responsive web interfaces, secure REST APIs, and scalable relational systems.',
 };
@@ -45,8 +45,9 @@ export const EXPERIENCE = [
   {
     role: 'Full Stack Developer Intern',
     company: 'Edubot Station Pvt. Ltd.',
-    period: 'Jun 2025 – Mar 2026',
-    durationBadge: '6-Month Internship',
+    period: 'Aug 2025 – Mar 2026',
+    periodNumeric: '08/2025 – 03/2026',
+    durationBadge: '8-Month Internship',
     highlights: [
       'Developed and maintained frontend and backend modules for live web applications using React.js, Node.js, and Express.js.',
       'Built and integrated REST APIs and managed relational application data using MySQL.',
@@ -81,7 +82,7 @@ export const WHAT_I_DO = [
     id: 'frontend',
     index: '01',
     title: 'Frontend Development',
-    subtitle: 'Responsive SPAs with React.js, TypeScript, and Tailwind CSS.',
+    subtitle: 'Responsive SPAs with React.js, JavaScript (ES6+), TypeScript, and Tailwind CSS.',
     highlights: ['Component Architecture', 'State & Hooks', 'Responsive Accessibility'],
   },
   {

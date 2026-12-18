@@ -14,7 +14,7 @@ import Footer from './components/Footer';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-white text-[#0F172A]">
+      <div className="relative min-h-screen overflow-x-clip bg-white text-[#0F172A]">
         <AmbientParticles />
         <Preloader />
         <Navbar />

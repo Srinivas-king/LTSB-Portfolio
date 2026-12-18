@@ -4,8 +4,8 @@ function TechIcon({ id }) {
   switch (id) {
     case 'javascript':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#F7DF1E" />
+        <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
+          <rect width="40" height="40" rx="5" fill="#F7DF1E" />
           <path
             d="M10.8 17.5c0 1.1-.6 1.7-1.7 1.7-.7 0-1.2-.3-1.5-.8l1-.6c.2.3.4.5.7.5.3 0 .5-.2.5-.7v-4.2h1v4.1zm3.4 1.7c-1 0-1.8-.4-2.2-1.1l1-.6c.3.4.6.7 1.2.7.5 0 .9-.2.9-.6 0-.4-.3-.6-1-.9l-.4-.2c-1-.4-1.6-1-1.6-2 0-1 .8-1.7 1.9-1.7.8 0 1.4.3 1.8 1l-.9.6c-.2-.4-.5-.5-.9-.5s-.7.2-.7.5c0 .4.2.5.9.8l.4.2c1.1.5 1.8 1 1.8 2.1 0 1.1-.9 1.7-2.2 1.7z"
             fill="#0F172A"
@@ -14,8 +14,8 @@ function TechIcon({ id }) {
       );
     case 'typescript':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#3178C6" />
+        <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
+          <rect width="40" height="40" rx="5" fill="#3178C6" />
           <path
             d="M6.5 13h4.8v1.2H9.6v5H8.2v-5H6.5V13zm7.8 6.3c-1.1 0-1.9-.4-2.3-1l1-.7c.3.4.7.7 1.3.7.5 0 .9-.2.9-.6 0-.4-.3-.5-1-.8l-.4-.2c-1-.4-1.6-.9-1.6-1.9s.8-1.7 1.9-1.7c.8 0 1.4.3 1.8.9l-.9.6c-.2-.3-.5-.5-.9-.5s-.6.2-.6.5.2.5.8.7l.4.2c1.2.4 1.8.9 1.8 2 0 1.1-.9 1.8-2.2 1.8z"
             fill="#FFFFFF"
@@ -24,7 +24,7 @@ function TechIcon({ id }) {
       );
     case 'python':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
           <path
             d="M11.9 3C8.5 3 8.8 4.5 8.8 4.5v1.6h3.2v.5H7.2S5 6.3 5 9.7c0 3.3 1.9 3.2 1.9 3.2h1.1v-1.6s-.1-1.9 1.9-1.9h3.1s1.8 0 1.8-1.7V4.8S15.1 3 11.9 3zm-1.6 1.1a.6.6 0 110 1.2.6.6 0 010-1.2z"
             fill="#3776AB"
@@ -37,51 +37,51 @@ function TechIcon({ id }) {
       );
     case 'react':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="2.1" fill="#06B6D4" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#06B6D4" strokeWidth="1.4" />
+        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="2.1" fill="#06B6D4" />
+          <ellipse cx="20" cy="20" rx="9" ry="3.6" stroke="#06B6D4" strokeWidth="1.4" />
           <ellipse
-            cx="12"
-            cy="12"
+            cx="20"
+            cy="20"
             rx="9"
             ry="3.6"
             stroke="#06B6D4"
             strokeWidth="1.4"
-            transform="rotate(60 12 12)"
+            transform="rotate(60 20 20)"
           />
           <ellipse
-            cx="12"
-            cy="12"
+            cx="20"
+            cy="20"
             rx="9"
             ry="3.6"
             stroke="#06B6D4"
             strokeWidth="1.4"
-            transform="rotate(120 12 12)"
+            transform="rotate(120 20 20)"
           />
         </svg>
       );
     case 'tailwind':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
           <path
-            d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3C15.6 7.2 14.5 6 12 6zM7 12c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3-1-1-2.1-2.2-4.6-2.2z"
+            d="M20 10c-4.5 0-7 2.2-8.3 3.7 1.7-2.2 3.7-3 6.3-2.5.8.3 1.8 1.2 2.8 2.2 1.7 1.7 3.5 3.7 7.7 3.7 4.5 0 7-2.2 8.3-3.7-1.7 2.2-3.7 3-6.3 2.5-.8-.3-1.8-1.2-2.8-2.2-1.7-1.7-3.5-3.7-7.7-3.7z"
             fill="#0EA5E9"
           />
         </svg>
       );
     case 'nodejs':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
           <path
-            d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1l8-4.6z"
+            d="M20 10l8 4.6v9.8l-8 4.6-8-4.6V14.6l8-4.6z"
             fill="#16A34A"
             fillOpacity="0.16"
             stroke="#16A34A"
             strokeWidth="1.6"
           />
           <text
-            x="12"
-            y="14.5"
+            x="20"
+            y="20"
             textAnchor="middle"
             fontSize="7"
             fontWeight="700"
@@ -94,11 +94,11 @@ function TechIcon({ id }) {
       );
     case 'express':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-          <rect width="24" height="24" rx="5" fill="#0F172A" />
+        <svg viewBox="0 0 40 40" className="h-5 w-5" aria-hidden="true">
+          <rect width="40" height="40" rx="5" fill="#0F172A" />
           <text
-            x="12"
-            y="15"
+            x="20"
+            y="22"
             textAnchor="middle"
             fontSize="9"
             fontWeight="700"
@@ -111,38 +111,38 @@ function TechIcon({ id }) {
       );
     case 'flask':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="none" aria-hidden="true">
           <path
-            d="M9 3h6M10 3v5.2L5.8 16.5A2 2 0 007.6 19.3h8.8a2 2 0 001.8-2.8L14 8.2V3"
+            d="M18 10h4M19 10v5.2L14.8 32.5A2 2 0 0016.6 34.3h8.8a2 2 0 001.8-2.8L26 18.2V10"
             stroke="#0F172A"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <path d="M7.5 14.5h9" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M17.5 28.5h9" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       );
     case 'mysql':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <ellipse cx="12" cy="6.5" rx="7" ry="2.6" stroke="#00758F" strokeWidth="1.7" />
-          <path d="M5 6.5v11c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-11" stroke="#00758F" strokeWidth="1.7" />
-          <path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" stroke="#F29111" strokeWidth="1.5" />
+        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="none" aria-hidden="true">
+          <ellipse cx="20" cy="10" rx="7" ry="2.6" stroke="#00758F" strokeWidth="1.7" />
+          <path d="M10 10v11c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-11" stroke="#00758F" strokeWidth="1.7" />
+          <path d="M10 16c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" stroke="#F29111" strokeWidth="1.5" />
         </svg>
       );
     case 'postgresql':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <ellipse cx="12" cy="6.5" rx="7" ry="2.6" stroke="#336791" strokeWidth="1.7" />
-          <path d="M5 6.5v11c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-11" stroke="#336791" strokeWidth="1.7" />
-          <path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" stroke="#336791" strokeWidth="1.4" />
+        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="none" aria-hidden="true">
+          <ellipse cx="20" cy="10" rx="7" ry="2.6" stroke="#336791" strokeWidth="1.7" />
+          <path d="M10 10v11c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-11" stroke="#336791" strokeWidth="1.7" />
+          <path d="M10 16c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" stroke="#336791" strokeWidth="1.4" />
         </svg>
       );
     case 'git':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="none" aria-hidden="true">
           <path
-            d="M12 2.8l9.2 9.2-9.2 9.2L2.8 12 12 2.8z"
+            d="M20 10l8 4.6v9.8l-8 4.6-8-4.6V14.6l8-4.6z"
             fill="#F05032"
             fillOpacity="0.14"
             stroke="#F05032"
@@ -156,11 +156,11 @@ function TechIcon({ id }) {
       );
     case 'github':
       return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#0F172A" aria-hidden="true">
+        <svg viewBox="0 0 40 40" className="h-5 w-5" fill="#0F172A" aria-hidden="true">
           <path
             fillRule="evenodd"
             clipRule="evenodd"
-            d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0022 12.26C22 6.58 17.52 2 12 2z"
+            d="M20 4C12.96 4 8 8.96 8 16c0 3.54 1.07 6.79 2.88 9.5l1.12-1.12C12.07 21.79 13 20.43 13 19c0-2.76-2.24-5-5-5s-5 2.24-5 5c0 3.31 2.69 6 6 6h1v3l3-3h4l3 3v-3h1c2.76 0 5-2.24 5-5s-2.24-5-5-5z"
           />
         </svg>
       );
@@ -201,7 +201,7 @@ export default function TechStack() {
           className="mb-8 flex items-center justify-start"
         >
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-50/80 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#065F46]">
-            03 // TECHNICAL STACK
+            TECHNICAL STACK
           </span>
         </motion.div>
       </div>

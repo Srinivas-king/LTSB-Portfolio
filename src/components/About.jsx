@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin, Sparkles } from 'lucide-react';
 import { EDUCATION, EXPERIENCE, PROFILE } from '../data/portfolioData';
 
-const HIGHLIGHT_PILLS = ["B.Tech IT '26", '6-Month Intern', 'Full-Stack Dev'];
+const HIGHLIGHT_PILLS = ["B.Tech IT '26", '8-Month Internship', 'Full-Stack Dev'];
 
 export default function About() {
   return (
@@ -20,8 +20,11 @@ export default function About() {
           className="mb-10 flex flex-col gap-3"
         >
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-50/80 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#065F46]">
-            01 // ABOUT &amp; BACKGROUND
+            PROFILE
           </span>
+          <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+            About &amp; Background
+          </h2>
         </motion.div>
 
         {/* 2-Column Frosted Glass Layout */}
@@ -105,9 +108,12 @@ export default function About() {
                       <p className="text-sm font-medium text-[#065F46]">{exp.company}</p>
                     </div>
                   </div>
-                  <div className="flex flex-col items-start gap-1 sm:items-end">
+                  <div className="flex flex-col items-start gap-1.5 sm:items-end">
                     <span className="rounded-full border border-emerald-600/20 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-[#065F46]">
                       {exp.period}
+                    </span>
+                    <span className="font-mono text-[10.5px] font-medium text-[#059669]">
+                      {exp.durationBadge} · {exp.periodNumeric}
                     </span>
                   </div>
                 </div>
@@ -135,7 +141,7 @@ export default function About() {
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-600/20 bg-emerald-50 text-[#059669]">
                   <GraduationCap className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                <h3 className="font-display text-lg font-bold tracking-normal text-[#0F172A]">
                   Education Timeline
                 </h3>
               </div>

@@ -5,13 +5,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Download,
   ExternalLink,
   Github,
   Linkedin,
   MapPin,
-  Printer,
   RotateCcw,
 } from 'lucide-react';
+import VenomButton from './VenomButton';
 import {
   copyProtectedEmail,
   EDUCATION,
@@ -63,7 +64,7 @@ function FrontCoverFace({ onOpen }) {
 
       <div className="relative z-10 flex items-center justify-between pt-2">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-emerald-200/90">
-          EDITION // 2026
+          EDITION 2026
         </span>
         <span className="h-2 w-2 rounded-full bg-amber-300/80" />
       </div>
@@ -175,7 +176,7 @@ function PageOneFace({ copied, onCopyEmail, compactHeader = false }) {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-900/15 pb-2.5">
           <div>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#065F46]">
-              Page 01 // Experience &amp; Education
+              Page 01 · Experience &amp; Education
             </span>
             {compactHeader && (
               <h3 className="mt-0.5 font-display text-base font-bold tracking-normal text-[#0F172A]">
@@ -206,7 +207,7 @@ function PageOneFace({ copied, onCopyEmail, compactHeader = false }) {
                   {exp.role}
                 </span>
                 <span className="font-mono text-[11px] font-semibold text-[#059669]">
-                  {exp.period}
+                  {exp.periodNumeric}
                 </span>
               </div>
               <div className="mt-0.5 flex flex-wrap items-center justify-between gap-1.5">
@@ -267,7 +268,7 @@ function PageTwoProjectsFace() {
       <div>
         <div className="flex items-center justify-between border-b border-emerald-900/15 pb-2.5">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#065F46]">
-            Page 02 // Key Projects
+            Page 02 · Key Projects
           </span>
           <a
             href={PROFILE.githubUrl}
@@ -331,7 +332,7 @@ function PageTwoSkillsFace() {
       <div>
         <div className="flex items-center justify-between border-b border-emerald-900/15 pb-3">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#065F46]">
-            Page 02 // Technical Skills
+            Page 03 · Technical Skills
           </span>
           <span className="font-mono text-[11px] font-semibold text-[#059669]">
             Core Stack
@@ -465,17 +466,19 @@ export default function FlipbookResume() {
           className="mb-7 flex flex-wrap items-center justify-between gap-4"
         >
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-700/15 bg-white/85 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#065F46]">
-            05 // INTERACTIVE RESUME
+            CURRICULUM VITAE
           </span>
 
-          <a
+          <VenomButton
             href={RESUME_PDF_PATH}
             download={RESUME_PDF_FILENAME}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-900/15 bg-white/95 px-4 py-2 text-xs font-semibold text-[#0F172A] shadow-xs transition hover:border-[#059669] hover:text-[#065F46] active:scale-[0.97]"
+            variant="prominent"
+            size="sm"
+            className="sm:text-[13px]"
           >
-            <Printer className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+            <Download className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
             <span>Print / Save PDF</span>
-          </a>
+          </VenomButton>
         </motion.div>
 
         {/* DESKTOP 3D BOOK SPREAD (>= md) — Integer 1:1 Pixel Dimensions for 4K Sharpness */}
@@ -596,7 +599,7 @@ export default function FlipbookResume() {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="perspective-1600 mx-auto max-w-md antialiased md:hidden"
+          className="perspective-1600 mx-auto w-full min-w-0 max-w-md antialiased md:hidden"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -605,7 +608,7 @@ export default function FlipbookResume() {
               animate={{ opacity: 1, rotateY: 0 }}
               exit={{ opacity: 0, rotateY: -14 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="flex min-h-[480px] w-full flex-col [&>*]:min-h-[480px] [&>*]:flex-1"
+              className="flex min-h-[480px] w-full min-w-0 flex-col [&>*]:min-h-[480px] [&>*]:flex-1"
             >
               {step === 0 && <FrontCoverFace onOpen={() => setStep(1)} />}
               {step === 1 && (

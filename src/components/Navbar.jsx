@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Menu, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
 import { scrollToSection } from '../utils/scrollToSection';
+import VenomButton from './VenomButton';
 
 export default function Navbar() {
   const [activeId, setActiveId] = useState('#home');
@@ -92,16 +93,17 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right: Resume Book CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-2">
-          <a
+        {/* Right: Open Resume Book CTA + Mobile Hamburger */}
+        <div className="flex shrink-0 items-center gap-2">
+          <VenomButton
             href="#resume"
+            variant="secondary"
+            size="nav"
             onClick={(e) => handleLinkClick(e, '#resume')}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#065F46] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] active:scale-[0.97] sm:gap-2 sm:px-4 sm:text-[13px]"
           >
-            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Resume Book</span>
-          </a>
+            <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Open Resume Book</span>
+          </VenomButton>
 
           <button
             type="button"

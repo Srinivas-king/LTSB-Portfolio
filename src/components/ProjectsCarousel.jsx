@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Github, Play } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
+import VenomButton from './VenomButton';
 
 export default function ProjectsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -91,7 +92,7 @@ export default function ProjectsCarousel() {
             transition={{ type: 'spring', stiffness: 280, damping: 26 }}
           >
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-700/15 bg-white/85 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#065F46]">
-              04 // FEATURED PROJECTS
+              FEATURED WORK
             </span>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
               Production Builds &amp; Live Demos
@@ -101,7 +102,7 @@ export default function ProjectsCarousel() {
           {/* Carousel Controls */}
           <div className="flex items-center gap-3">
             <span className="mr-1 font-mono text-xs font-semibold tabular-nums text-[#065F46]">
-              0{activeIndex + 1} / 0{total}
+              0{activeIndex + 1} of 0{total}
             </span>
             <button
               type="button"
@@ -126,7 +127,7 @@ export default function ProjectsCarousel() {
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="perspective-2000 relative mx-auto min-h-[540px] w-full sm:min-h-[450px] lg:min-h-[420px]"
+          className="perspective-2000 relative mx-auto min-h-[600px] w-full sm:min-h-[480px] lg:min-h-[430px]"
         >
           {PROJECTS.map((project, idx) => {
             const offset = (idx - activeIndex + total) % total;
@@ -152,7 +153,7 @@ export default function ProjectsCarousel() {
                 transition={{ type: 'spring', stiffness: 280, damping: 26 }}
                 style={{ transformOrigin: 'top center' }}
                 aria-hidden={!isFront}
-                className={`absolute inset-x-0 top-0 overflow-hidden rounded-[2rem] border p-5 sm:p-7 ${
+                className={`absolute inset-x-0 top-0 overflow-visible rounded-[2rem] border p-5 sm:p-7 ${
                   isFront
                     ? 'border-emerald-900/15 bg-white/95 shadow-2xl backdrop-blur-xl'
                     : 'pointer-events-none border-emerald-900/12 bg-white/95 shadow-lg'
@@ -213,16 +214,18 @@ export default function ProjectsCarousel() {
 
                     {/* Hardened External Links */}
                     <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-emerald-900/10 pt-5">
-                      <a
+                      <VenomButton
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         tabIndex={isFront ? 0 : -1}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#065F46] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] active:scale-[0.97]"
+                        interactive={isFront}
+                        variant="primary"
+                        size="sm"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>View on GitHub</span>
-                      </a>
+                      </VenomButton>
                     </div>
                   </div>
                 </div>

@@ -1,113 +1,133 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+
+const LETTERS = ['P', 'O', 'R', 'T', 'F', 'O', 'L', 'I', 'O'];
 
 export default function Preloader({ onComplete }) {
-  const [progress, setProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const duration = 1400;
-    const startTime = performance.now();
-    let frameId;
+    const holdMs = shouldReduceMotion ? 450 : 1550;
+    const timer = setTimeout(() => {
+      setIsVisible(false);
+      if (onComplete) onComplete();
+    }, holdMs);
 
-    const tick = (now) => {
-      const elapsed = now - startTime;
-      const ratio = Math.min(elapsed / duration, 1);
-      // Smooth cubic ease-out curve
-      const eased = 1 - Math.pow(1 - ratio, 3);
-      const nextVal = Math.round(eased * 100);
-      setProgress(nextVal);
-
-      if (ratio < 1) {
-        frameId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setIsVisible(false);
-          if (onComplete) onComplete();
-        }, 180);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [onComplete]);
+    return () => clearTimeout(timer);
+  }, [onComplete, shouldReduceMotion]);
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
           key="preloader"
-          initial={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="no-print fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white/85 backdrop-blur-2xl"
+          initial={{ opacity: 1 }}
+          exit={
+            shouldReduceMotion
+              ? { opacity: 0, transition: { duration: 0.25 } }
+              : {
+                  opacity: 0,
+                  y: '-3%',
+                  transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+                }
+          }
+          className="no-print fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white/95 backdrop-blur-2xl"
           aria-label="Loading portfolio"
           role="status"
         >
-          {/* Ambient soft mint halo */}
+          {/* Ambient soft mint studio halo */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl"
+            className="pointer-events-none absolute h-80 w-80 rounded-full bg-gradient-to-tr from-emerald-100/70 via-[#DCFCE7]/50 to-white blur-3xl"
           />
 
-          <div className="relative flex flex-col items-center gap-6">
-            {/* Brand Monogram */}
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="flex flex-col items-center gap-2"
-            >
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-[#065F46]">
-                Portfolio // 2026
-              </span>
-              <div className="font-display text-5xl font-extrabold tracking-tight text-[#0F172A] sm:text-6xl">
-                LT<span className="text-[#059669]">SB</span>
-              </div>
-            </motion.div>
-
-            {/* Animated Emerald SVG Sine-Wave Progress Path */}
-            <div className="relative w-56 sm:w-64">
-              <svg
-                viewBox="0 0 240 28"
-                className="h-7 w-full overflow-visible"
-                fill="none"
-                aria-hidden="true"
+          <div className="relative flex flex-col items-center px-6">
+            {/* Editorial Letter-by-Letter PORTFOLIO Reveal */}
+            <div className="relative overflow-hidden py-1">
+              <div
+                aria-label="PORTFOLIO"
+                className="flex items-center justify-center gap-2 sm:gap-3.5"
               >
-                {/* Faint guide wave */}
-                <path
-                  d="M 4 14 Q 24 2, 44 14 T 84 14 T 124 14 T 164 14 T 204 14 T 236 14"
-                  stroke="rgba(5, 150, 105, 0.16)"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
+                {LETTERS.map((char, idx) => (
+                  <span key={`${char}-${idx}`} className="inline-block overflow-hidden">
+                    <motion.span
+                      initial={
+                        shouldReduceMotion
+                          ? { opacity: 0 }
+                          : { y: '115%', opacity: 0, filter: 'blur(8px)' }
+                      }
+                      animate={
+                        shouldReduceMotion
+                          ? { opacity: 1 }
+                          : { y: '0%', opacity: 1, filter: 'blur(0px)' }
+                      }
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.2 }
+                          : {
+                              duration: 0.42,
+                              delay: idx * 0.085,
+                              ease: [0.22, 1, 0.36, 1],
+                            }
+                      }
+                      className="inline-block font-display text-3xl font-extrabold tracking-widest text-[#0F172A] sm:text-5xl"
+                    >
+                      {char}
+                    </motion.span>
+                  </span>
+                ))}
+              </div>
+
+              {/* Subtle Emerald Sheen Passing Across as Final Letter Locks In */}
+              {!shouldReduceMotion && (
+                <motion.div
+                  aria-hidden="true"
+                  initial={{ x: '-110%', opacity: 0 }}
+                  animate={{ x: '120%', opacity: [0, 0.9, 0] }}
+                  transition={{
+                    delay: 0.98,
+                    duration: 0.52,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-[#10B981]/35 to-transparent"
                 />
-                {/* Animated emerald sine-wave progress */}
-                <motion.path
-                  d="M 4 14 Q 24 2, 44 14 T 84 14 T 124 14 T 164 14 T 204 14 T 236 14"
-                  stroke="url(#emeraldWaveGrad)"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: progress / 100 }}
-                  transition={{ duration: 0.08, ease: 'linear' }}
-                />
-                <defs>
-                  <linearGradient id="emeraldWaveGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#10B981" />
-                    <stop offset="50%" stopColor="#059669" />
-                    <stop offset="100%" stopColor="#065F46" />
-                  </linearGradient>
-                </defs>
-              </svg>
+              )}
             </div>
 
-            {/* Tabular Monospace Percentage Counter */}
-            <div className="flex items-center gap-2.5 rounded-full border border-emerald-600/15 bg-white/80 px-4 py-1.5 shadow-sm">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
-              <span className="font-mono text-xs font-semibold tabular-nums text-[#065F46]">
-                {String(progress).padStart(3, '0')}%
-              </span>
+            {/* Razor-Thin Expanding Emerald Progress Line */}
+            <div className="mt-5 h-[2px] w-56 overflow-hidden rounded-full bg-emerald-900/10 sm:w-72">
+              <motion.div
+                initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
+                animate={{ scaleX: 1 }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0.15 }
+                    : { duration: 1.38, ease: [0.22, 1, 0.36, 1] }
+                }
+                style={{ transformOrigin: 'left center' }}
+                className="h-full w-full rounded-full bg-gradient-to-r from-[#065F46] via-[#059669] to-[#10B981]"
+              />
             </div>
+
+            {/* Subtle LTSB Monogram & Caption (Zero slashes) */}
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0.15 }
+                  : { delay: 0.35, duration: 0.4, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="mt-4 flex items-center gap-2.5"
+            >
+              <span className="rounded-md border border-emerald-700/20 bg-emerald-50 px-2 py-0.5 font-display text-[11px] font-extrabold tracking-tight text-[#065F46]">
+                LTSB
+              </span>
+              <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.24em] text-[#475569]">
+                Full Stack Developer
+              </span>
+            </motion.div>
           </div>
         </motion.div>
       )}

@@ -9,13 +9,13 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Code2,
   MapPin,
   Sparkles,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { scrollToSection } from '../utils/scrollToSection';
+import VenomButton from './VenomButton';
 
 export default function Hero() {
   const rotateY = useMotionValue(0);
@@ -168,25 +168,16 @@ export default function Hero() {
               {PROFILE.fullName}
             </h1>
 
-            {/* Dual CTAs */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <button
+            {/* Primary Hero CTA (Left Side: View Projects only) */}
+            <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start">
+              <VenomButton
                 type="button"
+                variant="primary"
                 onClick={() => scrollToSection('#projects')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#065F46] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(6,95,70,0.45)] transition-all hover:bg-[#059669] active:scale-[0.97]"
               >
                 <span>View Projects</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('#resume')}
-                className="glass-pill inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0F172A] transition-all hover:border-emerald-600/35 hover:bg-white active:scale-[0.97]"
-              >
-                <BookOpen className="h-4 w-4 text-[#059669]" aria-hidden="true" />
-                <span>Open Resume Book</span>
-              </button>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+              </VenomButton>
             </div>
           </motion.div>
 
@@ -260,7 +251,7 @@ export default function Hero() {
 
                     <div className="relative flex w-full items-center justify-between">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#065F46]">
-                        ID // 2026
+                        ID · 2026
                       </span>
                       <Sparkles className="h-4 w-4 text-[#059669]" aria-hidden="true" />
                     </div>
@@ -270,7 +261,7 @@ export default function Hero() {
                         {PROFILE.monogram}
                       </div>
                       <div className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#065F46]">
-                        LTSB // FULL STACK DEVELOPER
+                        LTSB · FULL STACK DEVELOPER
                       </div>
                       <p className="max-w-[210px] text-xs leading-relaxed text-[#475569]">
                         React.js • Node.js • Python Flask • MySQL • PostgreSQL
@@ -333,7 +324,7 @@ export default function Hero() {
                 </span>
                 <span className="text-emerald-300">•</span>
                 <span className="font-mono text-[11px] font-medium text-[#475569]">
-                  6-Mo Internship
+                  8-Month Internship
                 </span>
               </div>
             </div>

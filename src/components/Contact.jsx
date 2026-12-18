@@ -14,8 +14,16 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { copyProtectedEmail, PROFILE } from '../data/portfolioData';
+import VenomButton from './VenomButton';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeInput(value, { allowNewlines = false } = {}) {
+  const withoutControls = allowNewlines
+    ? value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    : value.replace(/[\u0000-\u001F\u007F]/g, ' ');
+  return withoutControls.replace(/[<>]/g, '').trim();
+}
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -70,9 +78,9 @@ export default function Contact() {
       return;
     }
 
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMsg = message.trim();
+    const trimmedName = sanitizeInput(name);
+    const trimmedEmail = sanitizeInput(email);
+    const trimmedMsg = sanitizeInput(message, { allowNewlines: true });
 
     if (trimmedName.length < 2 || trimmedName.length > 80) {
       setFeedback({
@@ -134,7 +142,7 @@ export default function Contact() {
         setName('');
         setEmail('');
         setMessage('');
-        setCooldown(10);
+        setCooldown(30);
       } else {
         setFeedback({
           type: 'error',
@@ -167,7 +175,7 @@ export default function Contact() {
         >
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-white/85 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#065F46]">
-              06 // GET IN TOUCH
+              CONTACT
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-[#065F46]">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
@@ -206,7 +214,7 @@ export default function Contact() {
 
               {/* One-Click Protected Copy Email Card */}
               <div className="mt-6 rounded-2xl border border-emerald-700/15 bg-gradient-to-br from-white to-emerald-50/70 p-4 shadow-xs">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#065F46] text-white">
                       <Mail className="h-4 w-4" aria-hidden="true" />
@@ -397,15 +405,15 @@ export default function Contact() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="font-mono text-[11px] text-[#475569]">
-                  Protected by honeypot &amp; 10s rate cooldown
+                  Protected by honeypot &amp; 30s rate cooldown
                 </span>
 
-                <button
+                <VenomButton
                   type="submit"
+                  variant="primary"
                   disabled={submitting || cooldown > 0}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#065F46] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_-10px_rgba(6,95,70,0.45)] transition-all hover:bg-[#059669] disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.97]"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   <span>
                     {submitting
                       ? 'Sending...'
@@ -413,7 +421,7 @@ export default function Contact() {
                         ? `Wait ${cooldown}s`
                         : 'Send Message'}
                   </span>
-                </button>
+                </VenomButton>
               </div>
             </form>
           </motion.div>
